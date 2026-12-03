@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Πίνακας καθηγητή · Physics in Motion</title>
+<style>
+:root{--bg:#0b1030;--fg:#fff;--mut:#aeb4e0;--card:#ffffff12;--line:#ffffff26;--ok:#3ddc97;--bad:#ff6b6b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 Inter,system-ui,"Segoe UI",sans-serif;padding:16px max(16px,env(safe-area-inset-left))}
+.w{max-width:1100px;margin:0 auto}
+h1{font-size:22px}.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.top small{color:var(--mut)}.sp{flex:1}
+select,button,input{font:inherit;color:#fff;background:#ffffff1c;border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+button{cursor:pointer}
+#st{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+.c h2{font-size:17px;display:flex;justify-content:space-between;gap:8px}.c h2 span{color:var(--mut);font-size:12px;font-weight:400;white-space:nowrap}
+.bar{display:flex;gap:3px;margin:10px 0;flex-wrap:wrap}.bar i{width:14px;height:14px;border-radius:4px;background:#ffffff22}
+.bar i.o{background:var(--ok)}.bar i.x{background:var(--bad)}
+.sc{font-size:13px;color:var(--mut)}.sc b{color:#fff}
+.last{margin-top:8px;font-size:13px;padding:8px 10px;border-radius:10px;background:#00000030;overflow-wrap:anywhere}
+.last.bad{border-left:3px solid var(--bad)}.last.ok{border-left:3px solid var(--ok)}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:6px;box-shadow:0 0 8px var(--ok)}
+.old{opacity:.5}.live.o{background:#888;box-shadow:none}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+h3{margin:22px 0 8px;font-size:16px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}
+.k{display:grid;gap:10px;max-width:360px;margin:60px auto}
+</style></head><body><div class="w" id="app"></div>
+<script>
+const URL_="https://uyfyuxztspxazfmxkpkm.supabase.co/rest/v1/rpc/teacher_live",KEY="sb_publishable_HFsdFyHZcJUPLPFJ2wAzJw_A3dnjHRz";
+const $=id=>document.getElementById(id),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let K="",D=[],mins=180,tm=0,app="all";
+try{K=localStorage.getItem("tkey")||""}catch(e){}
+const h=location.hash.match(/k=([^&]+)/);if(h){K=decodeURIComponent(h[1]);try{localStorage.setItem("tkey",K)}catch(e){}history.replaceState(null,"",location.pathname)}
+const AN={a:"Α΄",b:"Β΄",c:"Γ΄"};
+function login(msg){clearInterval(tm);$("app").innerHTML=`<div class="k"><h1>Πίνακας καθηγητή</h1><input id="ki" type="password" placeholder="Κωδικός" autocomplete="off"><button id="kb">Είσοδος</button><div id="st">${msg||""}</div></div>`;
+ $("kb").onclick=()=>{K=$("ki").value.trim();try{localStorage.setItem("tkey",K)}catch(e){}load(true)}}
+async function load(first){
+ try{const r=await fetch(URL_,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({p_key:K,p_mins:mins})});
+  const j=r.ok?await r.json():null;if(j===null){if(first||!D.length)return login("Λάθος κωδικός.");return}
+  D=j.filter(x=>x.app!=="test").sort((a,b)=>new Date(b.ts)-new Date(a.ts));draw()}catch(e){if(first)login("Δεν υπάρχει σύνδεση.")}}
+function ago(t){const s=Math.max(0,(Date.now()-new Date(t))/1e3);return s<60?Math.round(s)+"″":s<3600?Math.round(s/60)+"′":Math.round(s/3600)+" ω"}
+function draw(){
+ const rows=D.filter(x=>app==="all"||x.app===app);
+ const by={};rows.forEach(x=>{const k=x.app+"|"+x.code;(by[k]=by[k]||[]).push(x)});
+ const ks=Object.keys(by).sort((p,q)=>new Date(by[q][0].ts)-new Date(by[p][0].ts));
+ const cards=ks.map(k=>{const l=by[k],f=l[0],now=Date.now()-new Date(f.ts)<120000;
+  // τρέχον τεστ: οι τελευταίες απαντήσεις της ίδιας ενότητας με διαδοχικά qi
+  const cur=[];for(const x of l){if(x.unit!==f.unit)break;if(cur.length&&x.qi>=cur[cur.length-1].qi)break;cur.push(x)}
+  const ord=cur.slice().reverse(),n=f.n||ord.length,ok=ord.filter(x=>x.ok).length;
+  let dots="";for(let i=1;i<=n;i++){const a=ord.find(x=>x.qi===i);dots+=`<i class="${a?(a.ok?"o":"x"):""}"></i>`}
+  const lastBad=f.ok?"":`<div class="last bad"><b>Ε${f.qi}:</b> ${esc(f.q)}<br>Απάντησε: <b>${esc(f.mine)}</b> · Σωστό: <b>${esc(f.right_ans)}</b></div>`;
+  return `<div class="c ${now?"":"old"}"><h2><span style="color:#fff;font-size:17px"><i class="live ${now?"":"o"}"></i>${esc(f.name||f.code)}</span><span>${AN[f.app]||esc(f.app)} · ${esc(f.unit)}</span></h2>
+  <div class="bar">${dots}</div><div class="sc">Ερώτηση <b>${f.qi}/${n}</b> · σωστές <b>${ok}</b> · πριν ${ago(f.ts)}</div>${lastBad||`<div class="last ok">Ε${f.qi}: σωστά ✔</div>`}</div>`}).join("");
+ // ερωτήσεις με τα περισσότερα λάθη
+ const q={};rows.forEach(x=>{const k=x.q;(q[k]=q[k]||{t:0,w:0,m:{}});q[k].t++;if(!x.ok){q[k].w++;q[k].m[x.mine]=(q[k].m[x.mine]||0)+1}});
+ const hard=Object.entries(q).filter(([k,v])=>v.w>0).sort((a,b)=>b[1].w-a[1].w||b[1].w/b[1].t-a[1].w/a[1].t).slice(0,8).map(([k,v])=>{const top=Object.entries(v.m).sort((a,b)=>b[1]-a[1])[0];return `<tr><td>${esc(k)}</td><td>${v.w}/${v.t}</td><td>${top?esc(top[0])+" ("+top[1]+")":""}</td></tr>`}).join("");
+ $("app").innerHTML=`<div class="top"><h1>Πίνακας καθηγητή</h1><span class="sp"></span>
+ <select id="fa"><option value="all">Όλες</option><option value="a">Α΄</option><option value="b">Β΄</option><option value="c">Γ΄</option></select>
+ <select id="fm"><option value="60">Τελευταία ώρα</option><option value="180">3 ώρες</option><option value="720">12 ώρες</option><option value="1440">24 ώρες</option></select><button id="rf">⟳</button></div>
+ <div id="st">Ανανέωση κάθε 5″ · μόνο μαθητές που έχουν συμφωνήσει στα ανώνυμα δεδομένα.</div>
+ <div style="height:12px"></div>${cards?`<div class="grid">${cards}</div>`:`<div class="empty">Καμία δραστηριότητα στο διάστημα που διάλεξες.</div>`}
+ ${hard?`<h3>Ερωτήσεις με τα περισσότερα λάθη</h3><div class="tw"><table><tr><th>Ερώτηση</th><th>Λάθη</th><th>Συχνότερη λάθος απάντηση</th></tr>${hard}</table></div>`:""}`;
+ $("fa").value=app;$("fm").value=String(mins);$("fa").onchange=e=>{app=e.target.value;draw()};$("fm").onchange=e=>{mins=+e.target.value;load()};$("rf").onclick=()=>load();
+ clearInterval(tm);tm=setInterval(()=>{if(!document.hidden)load()},5000)}
+if(K)load(true);else login();
+</script></body></html>
