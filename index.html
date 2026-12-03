@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics in Motion · Φυσική Λυκείου σαν παιχνίδι</title>
+<meta name="description" content="Εφαρμογή quiz Φυσικής για Α΄, Β΄ και Γ΄ Λυκείου. Τεστ με επεξηγήσεις, μηνιαίο Challenge, live αγώνες, Strike και φίλοι. Δουλεύει στο κινητό χωρίς εγκατάσταση.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Physics in Motion · Φυσική Λυκείου σαν παιχνίδι">
+<meta property="og:description" content="Quiz Φυσικής για Α΄, Β΄ και Γ΄ Λυκείου: τεστ, Challenge, live αγώνες και Strike. Στο κινητό σου, χωρίς εγκατάσταση.">
+<meta property="og:image" content="https://physicsinmotion.github.io/og.jpg">
+<meta property="og:url" content="https://physicsinmotion.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1030">
+<link rel="icon" href="icon-a.png">
+<style>
+:root{--bg:#0b1030;--fg:#fff;--mut:#c4c9ee;--line:#ffffff2a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 600px at 85% -5%,#5b2a86 0,transparent 60%),radial-gradient(900px 700px at 0% 100%,#0f6b8a 0,transparent 55%),var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom);padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.w{max-width:1040px;margin:0 auto}
+header{padding:56px 0 18px;text-align:center}
+.eb{font:800 13px Inter,system-ui;letter-spacing:.22em;text-transform:uppercase;color:#ffb347}
+h1{font:900 clamp(40px,8vw,84px)/1.02 Inter,system-ui;margin:14px 0 14px;background:linear-gradient(90deg,#ffd36e,#ff7ab0);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+.lead{font-size:clamp(18px,2.6vw,24px);color:var(--mut);max-width:640px;margin:0 auto;text-wrap:balance}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:38px 0 14px}
+.card{display:block;text-decoration:none;color:inherit;border-radius:28px;padding:26px;background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid #ffffff33;box-shadow:0 24px 60px -24px var(--c1);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.card:hover,.card:focus-visible{transform:translateY(-6px) scale(1.01);outline:none;box-shadow:0 30px 70px -20px var(--c1)}
+.card img{width:72px;height:72px;border-radius:18px;display:block;margin-bottom:18px;box-shadow:0 8px 24px #0006}
+.card h2{font:800 28px/1.1 Inter,system-ui}
+.card p{margin-top:8px;color:#ffffffdd;font-size:15px}
+.go{display:inline-block;margin-top:18px;font:800 15px Inter,system-ui;padding:10px 18px;border-radius:99px;background:#fff;color:#14122a}
+.a{--c1:#8a3fc2;--c2:#e0679a}.b{--c1:#0d7fa8;--c2:#4b4bd6}.g{--c1:#238a5c;--c2:#c98a1a}
+.note{text-align:center;color:var(--mut);font-size:14px;margin-bottom:10px}
+section{margin:60px 0}
+h3{font:800 clamp(26px,4vw,38px)/1.15 Inter,system-ui;text-align:center;margin-bottom:26px;text-wrap:balance}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
+.f{border-radius:22px;padding:20px;background:#ffffff12;border:1px solid var(--line)}
+.f b{display:block;font:800 18px Inter,system-ui;margin:6px 0 4px}.f span{font-size:30px}.f p{color:var(--mut);font-size:15px}
+.vid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:34px;align-items:center}
+video{width:100%;border-radius:30px;border:1px solid var(--line);box-shadow:0 30px 80px -20px #000a;background:#000;display:block}
+.vid p{color:var(--mut);font-size:18px}.vid b{color:#fff}
+.en{border-radius:24px;padding:24px 26px;background:#ffffff0f;border:1px solid var(--line);color:var(--mut)}
+.en b{color:#fff}
+footer{text-align:center;padding:40px 0 34px;color:#9aa0cf;font-size:14px}
+footer b{color:#39e6ff}
+@media(max-width:720px){.vid{grid-template-columns:1fr}.vid video{max-width:320px;margin:0 auto}header{padding-top:40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+ <div class="eb">Φυσική Λυκείου · Α΄ Β΄ Γ΄</div>
+ <h1>Physics in Motion</h1>
+ <p class="lead">Η Φυσική του Λυκείου, σαν παιχνίδι. Λύσε τεστ, κέρδισε XP και ανέβα στην κατάταξη, από το κινητό σου.</p>
+</header>
+
+<main>
+<div class="cards">
+ <a class="card a" href="https://physicsinmotion.github.io/a-lykeiou/"><img src="icon-a.png" alt="" width="72" height="72"><h2>Α΄ Λυκείου</h2><p>Κινηματική και Δυναμική. Τεστ με επεξηγήσεις, αποστολές και συλλογή καρτών.</p><span class="go">Άνοιγμα ›</span></a>
+ <a class="card b" href="https://physicsinmotion.github.io/b-lykeiou/"><img src="icon-b.png" alt="" width="72" height="72"><h2>Β΄ Λυκείου</h2><p>Οριζόντια βολή, ομαλή κυκλική κίνηση και κρούσεις, με διαδραστικά σχήματα.</p><span class="go">Άνοιγμα ›</span></a>
+ <a class="card g" href="https://physicsinmotion.github.io/g-lykeiou/"><img src="icon-g.png" alt="" width="72" height="72"><h2>Γ΄ Λυκείου</h2><p>Κρούσεις, ταλαντώσεις και θέματα τύπου Πανελληνίων.</p><span class="go">Άνοιγμα ›</span></a>
+</div>
+<p class="note">Δουλεύουν στον browser του κινητού. Για εγκατάσταση: Κοινοποίηση → Προσθήκη στην αρχική οθόνη.</p>
+
+<section>
+ <h3>Τι έχει μέσα</h3>
+ <div class="feat">
+  <div class="f"><span>🎯</span><b>Τεστ ανά κεφάλαιο</b><p>Επεξηγήσεις σε κάθε ερώτηση και τύποι σε LaTeX.</p></div>
+  <div class="f"><span>🏆</span><b>Μηνιαίο Challenge</b><p>Ίδιες ερωτήσεις για όλους και κατάταξη με ψευδώνυμα.</p></div>
+  <div class="f"><span>🏁</span><b>Live αγώνες</b><p>Τύπου Kahoot, με αυτοκίνητα που ξεκλειδώνεις.</p></div>
+  <div class="f"><span>🔥</span><b>Strike και φίλοι</b><p>Κοινή πρόοδος ανάμεσα στις τάξεις.</p></div>
+  <div class="f"><span>🎯</span><b>Λάθη μου</b><p>Εξάσκηση στις ερωτήσεις που έκανες λάθος.</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="vid">
+  <video controls playsinline preload="none" poster="poster.jpg"><source src="promo.mp4" type="video/mp4"></video>
+  <p><b>Δες την εφαρμογή σε 30 δευτερόλεπτα.</b><br>Τρεις εφαρμογές, μία οικογένεια: η πρόοδος και τα στατιστικά ακολουθούν τον μαθητή από τη μία τάξη στην άλλη.</p>
+ </div>
+</section>
+
+<section>
+ <div class="en"><b>In English:</b> Physics in Motion is a gamified quiz app for Greek high school physics (grades 10, 11, 12), built by a physics teacher and used daily by his students. It runs on any phone as a PWA, no app store needed. The apps are in Greek for now. Teachers and EdTech folks, feel free to get in touch.</div>
+</section>
+</main>
+
+<footer>Created &amp; developed by <b>Spiros Voikopoulos</b> · 2026</footer>
+</div>
+</body>
+</html>
