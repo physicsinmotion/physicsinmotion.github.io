@@ -15,92 +15,462 @@
 <link rel="icon" href="icon-pim.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{--bg:#0b1030;--fg:#fff;--mut:#c4c9ee;--line:#ffffff2a}
+/* Layout: dark hero with a toy, light apps band, dark teachers band, light FAQ. One strong gold accent; app colours only on app cards. */
+:root{
+  --ink:#0b0f1a; --night:#121a30; --paper:#f3f5ff; --white:#ffffff;
+  --gold:#ffc533; --gold-d:#e8780a; --cyan:#27d6f2; --violet:#b07cff; --pink:#ff7ab0; --green:#35d08f; --red:#ff6b6b;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pad:max(16px,env(safe-area-inset-left,0px));
+  color-scheme:dark;
+}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:radial-gradient(900px 600px at 85% -5%,#5b2a86 0,transparent 60%),radial-gradient(900px 700px at 0% 100%,#0f6b8a 0,transparent 55%),var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom);padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
-.w{max-width:1040px;margin:0 auto}
-header{padding:56px 0 18px;text-align:center}
-.eb{font:800 13px Inter,system-ui;letter-spacing:.22em;text-transform:uppercase;color:#ffb347}
-h1{font:900 clamp(40px,8vw,84px)/1.02 Inter,system-ui;margin:14px 0 14px;background:linear-gradient(90deg,#ffd36e,#ff7ab0);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
-.lead{font-size:clamp(18px,2.6vw,24px);color:var(--mut);max-width:640px;margin:0 auto;text-wrap:balance}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:38px 0 14px}
-.card{display:block;text-decoration:none;color:inherit;border-radius:28px;padding:26px;background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid #ffffff33;box-shadow:0 24px 60px -24px var(--c1);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
-.card:hover,.card:focus-visible{transform:translateY(-6px) scale(1.01);outline:none;box-shadow:0 30px 70px -20px var(--c1)}
-.card img{width:72px;height:72px;border-radius:18px;display:block;margin-bottom:18px;box-shadow:0 8px 24px #0006}
-.card h2{font:800 28px/1.1 Inter,system-ui}
-.card p{margin-top:8px;color:#ffffffdd;font-size:15px}
-.go{display:inline-block;margin-top:18px;font:800 15px Inter,system-ui;padding:10px 18px;border-radius:99px;background:#fff;color:#14122a}
-.a{--c1:#8a3fc2;--c2:#e0679a}.b{--c1:#0d7fa8;--c2:#4b4bd6}.g{--c1:#238a5c;--c2:#c98a1a}.s{--c1:#2b4a8f;--c2:#1f8f9c}
-.note{text-align:center;color:var(--mut);font-size:14px;margin-bottom:10px}
-section{margin:60px 0}
-h3{font:800 clamp(26px,4vw,38px)/1.15 Inter,system-ui;text-align:center;margin-bottom:26px;text-wrap:balance}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
-.f{border-radius:22px;padding:20px;background:#ffffff12;border:1px solid var(--line)}
-.f b{display:block;font:800 18px Inter,system-ui;margin:6px 0 4px}.f span{font-size:30px}.f p{color:var(--mut);font-size:15px}
+body{background:var(--ink);color:#f4f6ff;font:16px/1.55 var(--font);padding-block:0}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.dk{--t:#f4f6ff;--m:#b9c0e6;--card:#ffffff10;--ln:#ffffff26;color:var(--t)}
+.lt{--t:#14183a;--m:#4a5080;--card:#ffffff;--ln:#14183a1f;color:var(--t);background:var(--paper)}
+h1,h2,h3{font-family:var(--font);text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,42px);line-height:1.1;font-weight:900;letter-spacing:-.01em}
+.eb{font:800 13px var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.lt .eb{color:#b25b00}
+.sub{color:var(--m);font-size:18px;max-width:560px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 16px var(--font);padding:14px 24px;border-radius:16px;border:0;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn.pri{background:var(--gold);color:#2a1d00;box-shadow:0 5px 0 var(--gold-d)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--gold-d)}
+.btn.pri:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold-d)}
+.btn.sec{background:#ffffff14;color:#fff;border:1px solid #ffffff3a}
+.btn.sec:hover{background:#ffffff24}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-visible,summary:focus-visible,.seg button:focus-visible,.nav a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* nav + hero */
+.hero{background:radial-gradient(900px 600px at 80% -10%,#2b2358 0,transparent 60%),radial-gradient(700px 500px at 0% 100%,#0f4560 0,transparent 55%),linear-gradient(180deg,#0b0f1a,#121a30);padding-bottom:56px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;font:800 18px var(--font);color:#fff;text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:11px}
+.nav .links{display:flex;gap:2px;justify-content:flex-end}
+.nav a.l{color:var(--m);text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:99px}
+.nav a.l:hover{background:#ffffff14;color:#fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;margin-top:24px}
+h1{font-size:clamp(40px,6.2vw,68px);line-height:1.02;font-weight:900;letter-spacing:-.02em;margin:14px 0 16px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--m);max-width:480px}
+.pick{margin-top:26px}
+.pick b{display:block;font:800 14px var(--font);color:var(--m);margin-bottom:10px;letter-spacing:.04em}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 17px var(--font);color:#fff;padding:10px 18px 10px 10px;border-radius:18px;border:1px solid #ffffff33;background:#ffffff12;transition:transform .12s,background .12s}
+.chip:hover{transform:translateY(-2px);background:#ffffff22}
+.chip img{width:36px;height:36px;border-radius:10px}
+.live{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:14px;color:var(--m)}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pl 2s infinite}
+.live small{opacity:.7}
+@keyframes pl{0%{box-shadow:0 0 0 0 #35d08f88}70%{box-shadow:0 0 0 8px #35d08f00}100%{box-shadow:0 0 0 0 #35d08f00}}
+.lab{border-radius:28px;border:1px solid #ffffff2a;background:linear-gradient(180deg,#ffffff12,#ffffff06);padding:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:700 14px var(--font);color:#fff;background:#ffffff14;border:1px solid #ffffff2a;border-radius:99px;padding:7px 14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#2a1d00;border-color:var(--gold)}
+.gtx{font-size:14px;color:var(--m);font-variant-numeric:tabular-nums}
+.stage{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#0c1226,#13204a)}
+canvas{user-select:none;-webkit-user-select:none;display:block;width:100%;height:360px;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.hint{user-select:none;-webkit-user-select:none;position:absolute;left:50%;top:12px;transform:translateX(-50%);font-size:14px;font-weight:600;color:#e6e9ff;background:#0b0f1acc;border:1px solid #ffffff2a;padding:6px 14px;border-radius:99px;pointer-events:none;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:10px}
+.read div{background:#ffffff0d;border-radius:12px;padding:8px 10px;font-size:12px;color:var(--m)}
+.read b{display:block;font:800 17px var(--font);color:#fff;font-variant-numeric:tabular-nums}
+
+/* trust strip */
+.strip{background:#0b0f1a;border-top:1px solid #ffffff14;border-bottom:1px solid #ffffff14}
+.strip .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 24px;padding-block:18px}
+.strip p{font-size:14px;color:#b9c0e6;display:flex;gap:10px;align-items:flex-start}
+.strip svg{flex:none;margin-top:2px}
+
+section.band{padding-block:72px}
+
+/* try it */
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.quiz{border-radius:28px;background:#fff;color:#14183a;padding:22px;box-shadow:0 30px 80px -30px #000}
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.prog{flex:1;height:12px;border-radius:99px;background:#e5e8fb;overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .4s}
+.stat{display:flex;align-items:center;gap:6px;font:800 15px var(--font);color:#b25b00;font-variant-numeric:tabular-nums}
+.stat.xp{color:#5b3fd0}
+.q{font:800 21px/1.3 var(--font);margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{font:700 17px var(--font);text-align:left;color:#14183a;background:#fff;border:2px solid #d9dcf3;border-bottom-width:4px;border-radius:16px;padding:13px 16px;cursor:pointer;transition:transform .1s}
+.opt:hover{background:#f3f5ff}
+.opt:active{transform:translateY(2px)}
+.opt.ok{background:#d9fbe9;border-color:var(--green)}
+.opt.no{background:#ffe1e1;border-color:var(--red)}
+.exp{margin-top:14px;min-height:48px;font-size:15px;color:#4a5080;position:relative}
+.exp.good{color:#13794f}
+.exp b{font-weight:800}
+.nx{margin-top:6px}
+.fl{position:absolute;right:0;top:-6px;font:900 20px var(--font);color:#5b3fd0;opacity:0;pointer-events:none}
+.fl.go{animation:fl 1s ease-out}
+@keyframes fl{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+.fin{text-align:center;padding:10px 0 4px}
+.fin h3{font:900 28px var(--font);margin:6px 0}
+.fin p{color:#4a5080;margin-bottom:14px}
+
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px;margin-top:32px}
+.app{display:flex;flex-direction:column;text-decoration:none;color:#fff;border-radius:26px;padding:22px;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 22px 50px -26px var(--c1);transition:transform .15s}
+.app:hover,.app:focus-visible{transform:translateY(-5px);outline:none}
+.app img{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 24px #0005;margin-bottom:14px}
+.app h3{font:900 25px/1.1 var(--font)}
+.app p{margin-top:6px;font-size:15px;color:#ffffffdd}
+.app ul{list-style:none;padding:0;margin:14px 0 18px;display:flex;flex-wrap:wrap;gap:6px}
+.app li{font-size:12px;font-weight:700;background:#00000030;border-radius:99px;padding:4px 10px}
+.app .go{margin-top:auto;align-self:flex-start;background:#fff;color:#14122a;font:800 14px var(--font);padding:10px 16px;border-radius:99px}
+.a1{--c1:#8a3fc2;--c2:#e0679a}.a2{--c1:#0d7fa8;--c2:#4b4bd6}.a3{--c1:#1f8a5a;--c2:#c98a1a}.a4{--c1:#2b4a8f;--c2:#1f8f9c}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:44px}
+.ft{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:20px}
+.ft svg{display:block;margin-bottom:10px}
+.ft b{display:block;font:800 18px var(--font);margin-bottom:4px}
+.ft p{color:var(--m);font-size:15px}
+
+/* teachers */
+.tb{background:radial-gradient(800px 500px at 100% 0,#1d3a5c 0,transparent 60%),linear-gradient(180deg,#0f1630,#0b0f1a)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:30px;counter-reset:s}
+.st{border-radius:20px;background:var(--card);border:1px solid var(--ln);padding:20px}
+.st .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#2a1d00;font-weight:900;margin-bottom:10px}
+.st b{display:block;font:800 18px var(--font);margin-bottom:4px}
+.st span{color:var(--m);font-size:15px}
+.dash{margin-top:26px;border-radius:26px;border:1px solid #ffffff2a;background:#0b0f1a99;padding:20px}
+.dtop{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px}
+.dtop b{font:800 17px var(--font)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.kp div{background:#ffffff0d;border-radius:14px;padding:12px 14px;font-size:13px;color:var(--m)}
+.kp b{display:block;font:900 24px var(--font);color:#fff;font-variant-numeric:tabular-nums}
+.rows{display:grid;gap:12px}
+.rw{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 52px;gap:12px;align-items:center;font-size:14px}
+.rw .tr{height:14px;border-radius:99px;background:#ffffff14;overflow:hidden}
+.rw .tr i{display:block;height:100%;width:0;border-radius:99px;transition:width .6s}
+.rw .v{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.dn{font-size:12px;color:var(--m);margin-top:12px}
+.cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta small{color:var(--m);font-size:14px}
+
+
+/* screenshots rail */
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 22px;margin-top:26px;scrollbar-width:thin;outline:none}
+.ph{flex:none;width:min(236px,68vw);scroll-snap-align:center;margin:0}
+.fr{border-radius:34px;padding:7px;background:#1b2138;box-shadow:0 24px 50px -22px #14183a99}
+.fr img{display:block;width:100%;height:auto;border-radius:28px}
+.ph figcaption{margin-top:14px;font:700 15px/1.35 var(--font);color:var(--t);display:flex;gap:8px;align-items:flex-start}
+.ph .g{flex:none;font:800 12px var(--font);background:#14183a;color:#fff;border-radius:99px;padding:3px 9px;margin-top:1px}
+.rbtn{display:flex;gap:8px;justify-content:center;margin-top:4px}
+.rbtn button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:#fff;color:#14183a;font:800 18px var(--font);cursor:pointer}
+.rbtn button:focus-visible,.rail:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* faq */
+.faq{max-width:760px;margin:30px auto 0;display:grid;gap:10px}
+details{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:0 18px}
+summary{cursor:pointer;font:800 17px var(--font);padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:900;color:#b25b00}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--m);padding-bottom:16px;font-size:15px}
+.center{text-align:center}.center .sub{margin-inline:auto}
+
+footer{background:#0b0f1a;color:#9aa0cf;font-size:14px;padding-block:34px calc(30px)}
+footer .in{display:grid;gap:6px;text-align:center}
+footer b{color:var(--cyan)}
+.burst{position:absolute;pointer-events:none;width:8px;height:8px;border-radius:50%;animation:bu .8s ease-out forwards}
+@keyframes bu{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+
+@media(max-width:560px){.nav .links a.l:not(.keep){display:none}.nav a.l{padding:8px 10px}}
+@media(max-width:860px){.hgrid,.try{grid-template-columns:1fr}.rw{grid-template-columns:minmax(100px,140px) minmax(0,1fr) 46px}section.band{padding-block:52px}canvas{height:320px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<style>
 .vid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:34px;align-items:center}
-video{width:100%;border-radius:30px;border:1px solid var(--line);box-shadow:0 30px 80px -20px #000a;background:#000;display:block}
-.vid p{color:var(--mut);font-size:18px}.vid b{color:#fff}
-.en{border-radius:24px;padding:24px 26px;background:#ffffff0f;border:1px solid var(--line);color:var(--mut)}
-.en b{color:#fff}
-.w{position:relative}.lg{position:absolute;top:14px;right:0;display:flex;gap:4px}.lg button{font:800 13px Inter,system-ui;color:#fff;background:#ffffff18;border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer}.lg button[aria-pressed=true]{background:#fff;color:#14122a}
-footer{text-align:center;padding:40px 0 34px;color:#9aa0cf;font-size:14px}
-footer b{color:#39e6ff}
-@media(max-width:720px){.vid{grid-template-columns:1fr}.vid video{max-width:320px;margin:0 auto}header{padding-top:64px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.vid video{width:100%;border-radius:30px;border:1px solid #ffffff2a;box-shadow:0 30px 80px -20px #000a;background:#000;display:block}
+.vid p{font-size:18px;color:#4a5170}.vid b{color:#14122a}
+.lgs{display:flex;gap:4px;margin-left:10px}.lgs button{font:800 13px Inter,system-ui,sans-serif;color:#fff;background:#ffffff18;border:1px solid #ffffff3a;border-radius:99px;padding:6px 12px;cursor:pointer}.lgs button[aria-pressed=true]{background:#fff;color:#14122a}
+.foot2 a{color:inherit}
+@media(max-width:560px){.nav .links a.l{display:none}.lgs{margin-left:0}}
+@media(max-width:720px){.vid{grid-template-columns:1fr}.vid video{max-width:320px;margin:0 auto}}
 </style>
 </head>
 <body>
-<div class="w">
-<div class="lg" role="group" aria-label="Language"><button data-l="el">EL</button><button data-l="en">EN</button></div>
-<header>
- <div class="eb" data-i="eb">Φυσική Λυκείου · Α΄ Β΄ Γ΄</div>
- <h1>Physics in Motion</h1>
- <p class="lead" data-i="lead">Η Φυσική του Λυκείου, σαν παιχνίδι. Λύσε τεστ, κέρδισε XP και ανέβα στην κατάταξη, από το κινητό σου.</p>
-</header>
-
-<main>
-<div class="cards">
- <a class="card a" href="https://physicsinmotion.github.io/a-lykeiou/"><img src="icon-a.png" alt="" width="72" height="72"><h2 data-i="ta">Α΄ Λυκείου</h2><p data-i="da">Κινηματική και Δυναμική. Τεστ με επεξηγήσεις, αποστολές και συλλογή καρτών.</p><span class="go" data-i="go">Άνοιγμα ›</span></a>
- <a class="card b" href="https://physicsinmotion.github.io/b-lykeiou/"><img src="icon-b.png" alt="" width="72" height="72"><h2 data-i="tb">Β΄ Λυκείου</h2><p data-i="db">Οριζόντια βολή, ομαλή κυκλική κίνηση και κρούσεις, με διαδραστικά σχήματα.</p><span class="go" data-i="go">Άνοιγμα ›</span></a>
- <a class="card g" href="https://physicsinmotion.github.io/g-lykeiou/"><img src="icon-g.png" alt="" width="72" height="72"><h2 data-i="tg">Γ΄ Λυκείου</h2><p data-i="dg">Κρούσεις, ταλαντώσεις και θέματα τύπου Πανελληνίων.</p><span class="go" data-i="go">Άνοιγμα ›</span></a>
- <a class="card s" href="https://physicsinmotion.github.io/sim/"><img src="icon-sim.png" alt="" width="72" height="72"><h2 data-i="ts">PiM SIM</h2><p data-i="ds">Διαδραστικές προσομοιώσεις Φυσικής για Γυμνάσιο και Λύκειο.</p><span class="go" data-i="go">Άνοιγμα ›</span></a>
+<div class="hero dk">
+<div class="in">
+ <nav class="nav" aria-label="Κύριο μενού">
+  <a class="brand" href="#top"><img src="icon-pim.png" alt="" width="38" height="38">Physics in Motion</a>
+  <div class="links"><a class="l" href="#efarmoges">Εφαρμογές</a><a class="l keep" href="#kathigites">Για καθηγητές</a><a class="l" href="#faq">Ερωτήσεις</a><span class="lgs" role="group" aria-label="Language"><button type="button" data-l="el">EL</button><button type="button" data-l="en">EN</button></span></div>
+ </nav>
+ <div class="hgrid" id="top">
+  <div>
+   <div class="eb">Φυσική Λυκείου · Α΄ Β΄ Γ΄</div>
+   <h1>Η Φυσική του Λυκείου, <em>σαν παιχνίδι.</em></h1>
+   <p class="lead">Λύσε τεστ, κέρδισε XP, μάζεψε σερί και παίξε live με φίλους. Από το κινητό σου, χωρίς εγκατάσταση.</p>
+   <div class="pick">
+    <b>ΔΙΑΛΕΞΕ ΤΗΝ ΤΑΞΗ ΣΟΥ</b>
+    <div class="chips">
+     <a class="chip" href="https://physicsinmotion.github.io/a-lykeiou/"><img src="icon-a.png" alt="" width="36" height="36">Α΄ Λυκείου</a>
+     <a class="chip" href="https://physicsinmotion.github.io/b-lykeiou/"><img src="icon-b.png" alt="" width="36" height="36">Β΄ Λυκείου</a>
+     <a class="chip" href="https://physicsinmotion.github.io/g-lykeiou/"><img src="icon-g.png" alt="" width="36" height="36">Γ΄ Λυκείου</a>
+    </div>
+   </div>
+   <div class="live"><i></i><span id="live">12 τεστ σήμερα</span><small>(παράδειγμα)</small></div>
+  </div>
+  <div class="lab">
+   <div class="bar">
+    <div class="seg" role="group" aria-label="Πλανήτης">
+     <button type="button" data-p="earth" aria-pressed="true">Γη</button>
+     <button type="button" data-p="moon" aria-pressed="false">Σελήνη</button>
+     <button type="button" data-p="mars" aria-pressed="false">Άρης</button>
+    </div>
+    <div class="gtx" id="gtxt">g = 9,81 m/s²</div>
+   </div>
+   <div class="stage">
+    <canvas id="cv" aria-label="Παιχνίδι: τράβηξε την μπάλα προς τα πίσω και άφησέ την"></canvas>
+    <div class="hint" id="hint">Τράβηξε την μπάλα πίσω και άφησέ την</div>
+   </div>
+   <div class="read" id="read" aria-live="polite"></div>
+  </div>
+ </div>
 </div>
-<p class="note" data-i="note">Δουλεύουν στον browser του κινητού. Για εγκατάσταση: Κοινοποίηση → Προσθήκη στην αρχική οθόνη.</p>
+</div>
 
-<section>
- <h3 data-i="h3">Τι έχει μέσα</h3>
- <div class="feat">
-  <div class="f"><span>🎯</span><b data-i="f1">Τεστ ανά κεφάλαιο</b><p data-i="p1">Επεξηγήσεις σε κάθε ερώτηση και τύποι σε LaTeX.</p></div>
-  <div class="f"><span>🏆</span><b data-i="f2">Μηνιαίο Challenge</b><p data-i="p2">Ίδιες ερωτήσεις για όλους και κατάταξη με ψευδώνυμα.</p></div>
-  <div class="f"><span>🏁</span><b data-i="f3">Live αγώνες</b><p data-i="p3">Τύπου Kahoot, με αυτοκίνητα που ξεκλειδώνεις.</p></div>
-  <div class="f"><span>🔥</span><b data-i="f4">Strike και φίλοι</b><p data-i="p4">Κοινή πρόοδος ανάμεσα στις τάξεις.</p></div>
-  <div class="f"><span>🎯</span><b data-i="f5">Λάθη μου</b><p data-i="p5">Εξάσκηση στις ερωτήσεις που έκανες λάθος.</p></div>
+<div class="strip">
+ <div class="in">
+  <p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffc533" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 4-9 4-9-4 9-4z"/><path d="M7 10v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></svg>Φτιάχτηκε από καθηγητή Φυσικής</p>
+  <p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffc533" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/></svg>Ακολουθεί την ύλη του Λυκείου</p>
+  <p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffc533" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/></svg>Δουλεύει στο κινητό, χωρίς εγκατάσταση</p>
+  <p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffc533" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Κατάταξη με ψευδώνυμα</p>
+ </div>
+</div>
+
+<section class="band lt" id="mesa" style="padding-bottom:40px">
+ <div class="in">
+  <div class="center"><div class="eb">Δες πώς είναι μέσα</div><h2>Παιχνίδι, αλλά με πραγματική Φυσική</h2><p class="sub">Ερωτήσεις με σχήματα, υποδείξεις, XP και ένα γκαράζ που προσαρμόζεις.</p></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Στιγμιότυπα από τις εφαρμογές"><figure class="ph"><div class="fr"><img src="shots/s1.jpg" alt="Η αρχική: XP, Strike και Challenge" width="440" height="895" loading="lazy"></div><figcaption><span class="g">Α΄</span><span>Η αρχική: XP, Strike και Challenge</span></figcaption></figure><figure class="ph"><div class="fr"><img src="shots/s2.jpg" alt="Ερωτήσεις με αριθμητική απάντηση" width="440" height="897" loading="lazy"></div><figcaption><span class="g">Α΄</span><span>Ερωτήσεις με αριθμητική απάντηση</span></figcaption></figure><figure class="ph"><div class="fr"><img src="shots/s3.jpg" alt="Υποδείξεις όταν κολλάς" width="440" height="896" loading="lazy"></div><figcaption><span class="g">Α΄</span><span>Υποδείξεις όταν κολλάς</span></figcaption></figure><figure class="ph"><div class="fr"><img src="shots/s4.jpg" alt="Διαδραστικά σχήματα" width="440" height="895" loading="lazy"></div><figcaption><span class="g">Β΄</span><span>Διαδραστικά σχήματα</span></figcaption></figure><figure class="ph"><div class="fr"><img src="shots/s5.jpg" alt="Αποτέλεσμα, XP και επόμενο κεφάλαιο" width="440" height="895" loading="lazy"></div><figcaption><span class="g">Β΄</span><span>Αποτέλεσμα, XP και επόμενο κεφάλαιο</span></figcaption></figure><figure class="ph"><div class="fr"><img src="shots/s6.jpg" alt="Θέματα Πανελληνίων" width="440" height="896" loading="lazy"></div><figcaption><span class="g">Γ΄</span><span>Θέματα Πανελληνίων</span></figcaption></figure><figure class="ph"><div class="fr"><img src="shots/s7.jpg" alt="Το γκαράζ σου: όχημα, οδηγός, αξεσουάρ" width="440" height="896" loading="lazy"></div><figcaption><span>Το γκαράζ σου: όχημα, οδηγός, αξεσουάρ</span></figcaption></figure></div>
+  <div class="rbtn"><button type="button" id="rp" aria-label="Προηγούμενο">&#8249;</button><button type="button" id="rn" aria-label="Επόμενο">&#8250;</button></div>
  </div>
 </section>
 
-<section>
- <div class="vid">
+<section class="band dk" style="background:linear-gradient(180deg,#0b0f1a,#121a30)" id="dokimase">
+ <div class="in try">
+  <div>
+   <div class="eb">Δοκίμασέ το τώρα</div>
+   <h2>Τρεις ερωτήσεις. Βλέπεις αμέσως πώς είναι.</h2>
+   <p class="sub">Κάθε σωστή απάντηση δίνει XP και χτίζει σερί. Δεν χρειάζεται εγγραφή.</p>
+  </div>
+  <div class="quiz" id="quiz" aria-live="polite">
+   <div class="qtop">
+    <div class="prog" aria-hidden="true"><i id="pg"></i></div>
+    <div class="stat" title="Σερί"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff8a1f"><path d="M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg><span id="sk">0</span></div>
+    <div class="stat xp"><svg width="18" height="18" viewBox="0 0 24 24" fill="#7a5cf0"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><span id="xp">0</span> XP</div>
+   </div>
+   <div id="qbody">
+    <div class="q" id="q"></div>
+    <div class="opts" id="opts"></div>
+    <div class="exp" id="exp"><span class="fl" id="fl">+10 XP</span><span id="et"></span></div>
+    <button class="btn pri nx" id="nx" type="button" hidden>Συνέχεια</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band lt" id="efarmoges">
+ <div class="in">
+  <div class="center">
+   <div class="eb">Εφαρμογές</div>
+   <h2>Μία οικογένεια, τρεις τάξεις</h2>
+   <p class="sub">Η πρόοδος και τα στατιστικά ακολουθούν τον μαθητή από την Α΄ ως τη Γ΄.</p>
+  </div>
+  <div class="apps">
+   <a class="app a1" href="https://physicsinmotion.github.io/a-lykeiou/"><img src="icon-a.png" alt="" width="64" height="64"><h3>Α΄ Λυκείου</h3><p>Κινηματική και Δυναμική.</p><ul><li>Τεστ</li><li>Αποστολές</li><li>Συλλογή καρτών</li></ul><span class="go">Ξεκίνα</span></a>
+   <a class="app a2" href="https://physicsinmotion.github.io/b-lykeiou/"><img src="icon-b.png" alt="" width="64" height="64"><h3>Β΄ Λυκείου</h3><p>Οριζόντια βολή, ομαλή κυκλική κίνηση, κρούσεις.</p><ul><li>Τεστ</li><li>Διαδραστικά σχήματα</li></ul><span class="go">Ξεκίνα</span></a>
+   <a class="app a3" href="https://physicsinmotion.github.io/g-lykeiou/"><img src="icon-g.png" alt="" width="64" height="64"><h3>Γ΄ Λυκείου</h3><p>Κρούσεις, ταλαντώσεις και θέματα τύπου Πανελληνίων.</p><ul><li>Τεστ</li><li>Πανελλήνιες</li></ul><span class="go">Ξεκίνα</span></a>
+   <a class="app a4" href="https://physicsinmotion.github.io/sim/"><img src="icon-sim.png" alt="" width="64" height="64"><h3>PiM SIM</h3><p>Προσομοιώσεις Φυσικής για Γυμνάσιο και Λύκειο.</p><ul><li>Πειράματα</li><li>Ελεύθερο παιχνίδι</li></ul><span class="go">Δοκίμασε</span></a>
+  </div>
+  <div class="feats">
+   <div class="ft"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5b3fd0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg><b>Μηνιαίο Challenge</b><p>Οι ίδιες ερωτήσεις για όλους και βάθρο νικητών με ψευδώνυμα.</p></div>
+   <div class="ft"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0d7fa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l4-6h8l4 6v10"/><path d="M8 20v-5h8v5"/></svg><b>Live αγώνες</b><p>Τύπου Kahoot, με αυτοκίνητα που ξεκλειδώνεις.</p></div>
+   <div class="ft"><svg width="30" height="30" viewBox="0 0 24 24" fill="#ff8a1f"><path d="M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg><b>Σερί και φίλοι</b><p>Κρατάς το σερί σου και βλέπεις την πρόοδο των φίλων σου.</p></div>
+   <div class="ft"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1f8a5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9"/><path d="M3 4v5h5"/></svg><b>Λάθη μου</b><p>Ξαναλύνεις αυτόματα τις ερωτήσεις που έκανες λάθος.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band lt" id="video" style="padding-block:20px 60px">
+ <div class="in vid">
   <video controls playsinline preload="none" poster="poster.jpg"><source src="promo.mp4" type="video/mp4"></video>
-  <p><b data-i="v1">Δες την εφαρμογή σε 30 δευτερόλεπτα.</b><br><span data-i="v2">Τρεις εφαρμογές, μία οικογένεια: η πρόοδος και τα στατιστικά ακολουθούν τον μαθητή από τη μία τάξη στην άλλη.</span></p>
+  <p><b>Δες την εφαρμογή σε 30 δευτερόλεπτα.</b><br>Τρεις εφαρμογές, μία οικογένεια: η πρόοδος και τα στατιστικά ακολουθούν τον μαθητή από τη μία τάξη στην άλλη.</p>
  </div>
 </section>
 
-<section>
- <div class="en" data-i="en"><b>Σημείωση:</b> το περιεχόμενο των εφαρμογών είναι στα ελληνικά (ακολουθεί το αναλυτικό πρόγραμμα του Λυκείου). Φτιάχτηκε από καθηγητή Φυσικής και το χρησιμοποιούν καθημερινά οι μαθητές του. Δουλεύει σε κάθε κινητό, χωρίς app store. Συνάδελφοι και άνθρωποι του EdTech, επικοινωνήστε μαζί μου.</div>
+<section class="band dk tb" id="kathigites">
+ <div class="in">
+  <div class="eb">Σύντομα για καθηγητές</div>
+  <h2>Μάθημα με στοιχεία, όχι με εικασίες</h2>
+  <p class="sub">Ετοιμάζουμε πρόσβαση για καθηγητές: δικός σου κωδικός τάξης και πίνακας προόδου, για να βλέπεις ποιος διάβασε και σε ποιο κεφάλαιο δυσκολεύεται η τάξη σου. Γράψου στη λίστα αναμονής και θα σε ειδοποιήσω πρώτο.</p>
+  <div class="steps">
+   <div class="st"><span class="n">1</span><b>Φτιάχνεις την τάξη σου</b><span>Παίρνεις δικό σου κωδικό και τον δίνεις στους μαθητές.</span></div>
+   <div class="st"><span class="n">2</span><b>Οι μαθητές λύνουν τεστ</b><span>Παίζουν και εξασκούνται από το κινητό, όποτε θέλουν.</span></div>
+   <div class="st"><span class="n">3</span><b>Βλέπεις πρόοδο και λάθη</b><span>Ποιος δεν έλυσε και ποια κεφάλαια θέλουν επανάληψη.</span></div>
+  </div>
+  <div class="dash">
+   <div class="dtop"><b>Η τάξη μου · έτσι θα φαίνεται</b>
+    <div class="seg" role="group" aria-label="Τάξη"><button type="button" data-c="a" aria-pressed="true">Α΄</button><button type="button" data-c="b" aria-pressed="false">Β΄</button><button type="button" data-c="g" aria-pressed="false">Γ΄</button></div></div>
+   <div class="kp"><div>Ενεργοί αυτή την εβδομάδα<b id="k1">18 / 24</b></div><div>Μέση επιτυχία<b id="k2">71%</b></div><div>Για επανάληψη<b id="k3" style="font-size:17px;padding-top:6px">Ελεύθερη πτώση</b></div></div>
+   <div class="rows" id="rows"></div>
+   <div class="dn">Ποσοστό σωστών απαντήσεων ανά κεφάλαιο. Δείγμα με φανταστικά δεδομένα. Η λειτουργία είναι υπό κατασκευή.</div>
+  </div>
+  <div class="cta"><a class="btn pri" href="https://forms.gle/7hrCPRD5SPAYR7hf9" target="_blank" rel="noopener">Μπες στη λίστα αναμονής</a><small>Μία φόρμα με όνομα και email. Δεν κοστίζει τίποτα.</small></div>
+ </div>
 </section>
-</main>
 
-<footer>Created &amp; developed by <b>Spiros Voikopoulos</b> · 2026 · <a href="privacy.html" style="color:inherit">Απόρρητο · Privacy</a></footer>
-</div>
-<script>const T={"eb": ["Φυσική Λυκείου · Α΄ Β΄ Γ΄", "High-school Physics · Grades 10-12"], "lead": ["Η Φυσική του Λυκείου, σαν παιχνίδι. Λύσε τεστ, κέρδισε XP και ανέβα στην κατάταξη, από το κινητό σου.", "High-school Physics, played like a game. Solve quizzes, earn XP and climb the leaderboard, right from your phone."], "ta": ["Α΄ Λυκείου", "Grade 10"], "tb": ["Β΄ Λυκείου", "Grade 11"], "tg": ["Γ΄ Λυκείου", "Grade 12"], "da": ["Κινηματική και Δυναμική. Τεστ με επεξηγήσεις, αποστολές και συλλογή καρτών.", "Kinematics and Dynamics. Quizzes with explanations, missions and collectible cards."], "db": ["Οριζόντια βολή, ομαλή κυκλική κίνηση και κρούσεις, με διαδραστικά σχήματα.", "Horizontal projectiles, uniform circular motion and collisions, with interactive diagrams."], "dg": ["Κρούσεις, ταλαντώσεις και θέματα τύπου Πανελληνίων.", "Collisions, oscillations and Panhellenic-exam style problems."], "note": ["Δουλεύουν στον browser του κινητού. Για εγκατάσταση: Κοινοποίηση → Προσθήκη στην αρχική οθόνη.", "They run in your phone's browser. To install: Share → Add to Home Screen."], "h3": ["Τι έχει μέσα", "What's inside"], "f1": ["Τεστ ανά κεφάλαιο", "Quizzes per chapter"], "p1": ["Επεξηγήσεις σε κάθε ερώτηση και τύποι σε LaTeX.", "Explanations for every question, formulas in LaTeX."], "f2": ["Μηνιαίο Challenge", "Monthly Challenge"], "p2": ["Ίδιες ερωτήσεις για όλους και κατάταξη με ψευδώνυμα.", "Same questions for everyone, ranked by nickname."], "f3": ["Live αγώνες", "Live races"], "p3": ["Τύπου Kahoot, με αυτοκίνητα που ξεκλειδώνεις.", "Kahoot-style, with cars you unlock."], "f4": ["Strike και φίλοι", "Streaks and friends"], "p4": ["Κοινή πρόοδος ανάμεσα στις τάξεις.", "Shared progress across all grades."], "f5": ["Λάθη μου", "My mistakes"], "p5": ["Εξάσκηση στις ερωτήσεις που έκανες λάθος.", "Practise the questions you got wrong."], "v1": ["Δες την εφαρμογή σε 30 δευτερόλεπτα.", "See the app in 30 seconds."], "v2": ["Τρεις εφαρμογές, μία οικογένεια: η πρόοδος και τα στατιστικά ακολουθούν τον μαθητή από τη μία τάξη στην άλλη.", "Three apps, one family: progress and stats follow the student from one grade to the next."], "en": ["<b>Σημείωση:</b> το περιεχόμενο των εφαρμογών είναι στα ελληνικά (ακολουθεί το αναλυτικό πρόγραμμα του Λυκείου). Φτιάχτηκε από καθηγητή Φυσικής και το χρησιμοποιούν καθημερινά οι μαθητές του. Δουλεύει σε κάθε κινητό, χωρίς app store. Συνάδελφοι και άνθρωποι του EdTech, επικοινωνήστε μαζί μου.", "<b>Heads-up:</b> the quiz content inside the apps is in Greek (it follows the Greek national curriculum). Built by a physics teacher and used daily by his students. Runs on any phone as a PWA, no app store needed. Teachers and EdTech folks, feel free to get in touch."], "go": ["Άνοιγμα ›", "Open ›"], "ts": ["PiM SIM", "PiM SIM"], "ds": ["Διαδραστικές προσομοιώσεις Φυσικής για Γυμνάσιο και Λύκειο.", "Interactive physics simulations for middle and high school."]};
-document.querySelectorAll('[data-i]').forEach(function(e){e.dataset.h=e.innerHTML});
-function setL(l){try{localStorage.setItem('pimL',l)}catch(e){}document.documentElement.lang=l;
-document.querySelectorAll('[data-i]').forEach(function(e){e.innerHTML=l==='en'?T[e.dataset.i][1]:T[e.dataset.i][0]});
-document.querySelectorAll('.lg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
-document.title=l==='en'?'Physics in Motion · Physics quizzes for high school':'Physics in Motion · Φυσική Λυκείου σαν παιχνίδι'}
-document.querySelectorAll('.lg button').forEach(function(b){b.onclick=function(){setL(b.dataset.l)}});
-var L='';try{L=localStorage.getItem('pimL')||''}catch(e){}if(!L)L=/^el/i.test(navigator.language||'')?'el':'en';setL(L);
+<section class="band lt" id="faq">
+ <div class="in">
+  <div class="center"><div class="eb">Ερωτήσεις</div><h2>Όσα ρωτάνε μαθητές, γονείς και καθηγητές</h2></div>
+  <div class="faq">
+   <details><summary>Χρειάζεται εγκατάσταση;</summary><p>Όχι. Ανοίγεις τη σελίδα στο κινητό σου. Αν θέλεις εικονίδιο στην αρχική οθόνη, πατάς Κοινοποίηση και μετά Προσθήκη στην αρχική οθόνη.</p></details>
+   <details><summary>Τι ύλη καλύπτουν;</summary><p>Φυσική Α΄, Β΄ και Γ΄ Λυκείου, ανά κεφάλαιο, με επεξηγήσεις σε κάθε ερώτηση. Το περιεχόμενο είναι στα ελληνικά.</p></details>
+   <details><summary>Ποια στοιχεία φαίνονται στους άλλους μαθητές;</summary><p>Στην κατάταξη εμφανίζονται ψευδώνυμα. Περισσότερα στη σελίδα απορρήτου.</p></details>
+   <details><summary>Μπορώ να το χρησιμοποιήσω στην τάξη μου;</summary><p>Οι μαθητές σου μπορούν να το χρησιμοποιήσουν ήδη. Ο κωδικός τάξης και ο πίνακας προόδου για καθηγητές ετοιμάζονται: γράψου στη λίστα αναμονής για να ειδοποιηθείς.</p></details>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="in">
+  <div>Created &amp; developed by <b>Spiros Voikopoulos</b> · 2026</div>
+  <div>Instagram: σύντομα εδώ το προφίλ του PiM</div>
+  <div class="foot2"><a href="privacy.html">Απόρρητο · Privacy</a></div>
+ </div>
+</footer>
+
+<script>
+(function(){
+/* ---------- physics toy with a mascot ball ---------- */
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var S=14,RAD=20,MAXD=150,VMAX=16;
+var P={earth:{g:9.81,gt:'g = 9,81 m/s²',ground:'#2c5a8f',sky:['#0c1226','#13204a']},moon:{g:1.62,gt:'g = 1,62 m/s²',ground:'#7b7f91',sky:['#05060c','#0d1020']},mars:{g:3.71,gt:'g = 3,71 m/s²',ground:'#a24d2b',sky:['#1b0e14','#3a1a1c']}};
+var pl='earth',W=0,H=0,gy=0,dpr=1,x0=70;
+var ball={x:70,y:0,vx:0,vy:0,rest:true};
+var trail=[],drag=null,launched=false,t=0,lastT=0,tick=0,happy=0,blink=0,stars=[];
+var COL=['#b07cff','#27d6f2','#ffc533'];
+function dflt(){var v=12*S,a=52*Math.PI/180;return{vx:v*Math.cos(a),vy:-v*Math.sin(a)}}
+function resize(){var r=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);gy=H-34;x0=Math.min(70,W*.18);if(ball.rest){ball.x=x0;ball.y=gy-RAD}
+ stars=[];for(var i=0;i<40;i++)stars.push([Math.random()*W,Math.random()*(gy-30),Math.random()*1.4+.4])}
+function fmt(n,d){return n.toFixed(d).replace('.',',')}
+function readout(vx,vy){
+ var g=P[pl].g,v=Math.hypot(vx,vy)/S,th=Math.atan2(-vy,Math.abs(vx));
+ var R=v*v*Math.sin(2*th)/g,Hm=v*v*Math.sin(th)*Math.sin(th)/(2*g),T=2*v*Math.sin(th)/g;
+ if(!isFinite(R)||th<=0){R=0;Hm=0;T=0}
+ document.getElementById('read').innerHTML='<div>Ταχύτητα<b>'+fmt(v,1)+' m/s</b></div><div>Γωνία<b>'+fmt(th*180/Math.PI,0)+'°</b></div><div>Εμβέλεια<b>'+fmt(R,1)+' m</b></div><div>Μέγιστο ύψος<b>'+fmt(Hm,1)+' m</b></div><div>Χρόνος πτήσης<b>'+fmt(T,1)+' s</b></div>';
+}
+function vecFrom(p){var dx=ball.x-p.x,dy=ball.y-p.y,l=Math.hypot(dx,dy)||1,c=Math.min(l,MAXD);var v=c/MAXD*VMAX*S;return{vx:dx/l*v,vy:dy/l*v,len:c}}
+function predict(vx,vy){var g=P[pl].g*S,x=ball.x,y=ball.y,pts=[],dt=.04;for(var i=0;i<90;i++){vy+=g*dt;x+=vx*dt;y+=vy*dt;if(y>gy-RAD||x<RAD||x>W-RAD)break;if(i%2===1)pts.push([x,y])}return pts}
+function pos(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+cv.addEventListener('pointerdown',function(e){var p=pos(e);if(Math.hypot(p.x-ball.x,p.y-ball.y)<RAD+28){drag=p;ball.vx=ball.vy=0;ball.rest=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}document.getElementById('hint').style.display='none';e.preventDefault()}});
+cv.addEventListener('pointermove',function(e){if(drag){drag=pos(e);var v=vecFrom(drag);readout(v.vx,v.vy)}});
+cv.addEventListener('pointerup',function(){if(!drag)return;var v=vecFrom(drag);drag=null;if(v.len<14)return;ball.vx=v.vx;ball.vy=v.vy;ball.rest=false;launched=true;trail=[];readout(v.vx,v.vy)});
+cv.addEventListener('pointercancel',function(){drag=null});
+function setPl(k){pl=k;Array.prototype.forEach.call(document.querySelectorAll('.lab .seg button'),function(o){o.setAttribute('aria-pressed',o.dataset.p===k)});document.getElementById('gtxt').textContent=P[k].gt;if(!launched&&ball.rest){var d=dflt();readout(d.vx,d.vy)}}
+Array.prototype.forEach.call(document.querySelectorAll('.lab .seg button'),function(b){b.addEventListener('click',function(){setPl(b.dataset.p)})});
+function step(dt){var g=P[pl].g*S;ball.vy+=g*dt;ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
+ if(ball.x<RAD){ball.x=RAD;ball.vx=-ball.vx*.75}if(ball.x>W-RAD){ball.x=W-RAD;ball.vx=-ball.vx*.75}
+ if(ball.y>gy-RAD){ball.y=gy-RAD;if(Math.abs(ball.vy)>80)happy=.9;if(Math.abs(ball.vy)<35){ball.vy=0;ball.vx*=.97}else{ball.vy=-ball.vy*.55;ball.vx*=.92}
+  if(Math.abs(ball.vx)<6&&ball.vy===0){ball.vx=0;ball.rest=true;happy=Math.max(happy,.7)}}}
+function face(){
+ var x=ball.x,y=ball.y,lx=0,ly=0,tx,ty;
+ if(drag){tx=drag.x;ty=drag.y}else if(!ball.rest){tx=ball.x+ball.vx;ty=ball.y+ball.vy}else{tx=ball.x+60;ty=ball.y-40}
+ var a=Math.atan2(ty-y,tx-x);lx=Math.cos(a)*2;ly=Math.sin(a)*2;
+ var shut=blink>0;
+ for(var s=-1;s<=1;s+=2){var ex=x+s*7,ey=y-3;
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(ex,ey,4.6,shut?.8:5.4,0,0,7);ctx.fill();
+  if(!shut){ctx.fillStyle='#2a1a00';ctx.beginPath();ctx.arc(ex+lx,ey+ly,2.3,0,7);ctx.fill()}}
+ ctx.strokeStyle='#5a2e00';ctx.lineWidth=2;ctx.lineCap='round';ctx.beginPath();
+ if(drag||(!ball.rest&&happy<=0)){ctx.arc(x,y+9,3,0,7);ctx.stroke()}
+ else if(happy>0){ctx.arc(x,y+5,6,.15*Math.PI,.85*Math.PI);ctx.stroke()}
+ else{ctx.arc(x,y+6,4.5,.2*Math.PI,.8*Math.PI);ctx.stroke()}
+}
+function draw(){
+ var sk=P[pl].sky;var gr0=ctx.createLinearGradient(0,0,0,H);gr0.addColorStop(0,sk[0]);gr0.addColorStop(1,sk[1]);ctx.fillStyle=gr0;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#ffffff';for(var i=0;i<stars.length;i++){ctx.globalAlpha=.25+.25*Math.sin(t*1.5+i);ctx.fillRect(stars[i][0],stars[i][1],stars[i][2],stars[i][2])}ctx.globalAlpha=1;
+ ctx.fillStyle=P[pl].ground;ctx.fillRect(0,gy,W,H-gy);ctx.fillStyle='#ffffff2a';ctx.fillRect(0,gy,W,3);
+ ctx.fillStyle='#ffffff77';ctx.font='11px Inter,system-ui,sans-serif';ctx.textAlign='center';
+ for(var m=5;m*S+x0<W-12;m+=5){ctx.fillRect(m*S+x0,gy,1,7);ctx.fillText(m+' m',m*S+x0,gy+22)}
+ var arc=null,al=.35;
+ if(drag){var v=vecFrom(drag);arc=predict(v.vx,v.vy);al=.85;ctx.strokeStyle='#ffffff66';ctx.lineWidth=2;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(ball.x,ball.y);ctx.lineTo(drag.x,drag.y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#ffffff55';ctx.beginPath();ctx.arc(drag.x,drag.y,8,0,7);ctx.fill()}
+ else if(!launched&&ball.rest){var d=dflt();arc=predict(d.vx,d.vy)}
+ if(arc){for(var k=0;k<arc.length;k++){ctx.globalAlpha=al*(1-k/arc.length*.4);ctx.fillStyle=COL[k%3];ctx.beginPath();ctx.arc(arc[k][0],arc[k][1],4+k*.05,0,7);ctx.fill()}ctx.globalAlpha=1}
+ for(var j=0;j<trail.length;j++){var q=trail[j],age=t-q.t;if(age>5)continue;ctx.globalAlpha=Math.max(0,1-age/5)*.9;ctx.fillStyle=COL[q.c];ctx.beginPath();ctx.arc(q.x,q.y,5,0,7);ctx.fill()}ctx.globalAlpha=1;
+ ctx.fillStyle='#ffd36a22';ctx.beginPath();ctx.arc(ball.x,ball.y,RAD+14,0,7);ctx.fill();
+ var gr=ctx.createRadialGradient(ball.x-6,ball.y-8,2,ball.x,ball.y,RAD);gr.addColorStop(0,'#fff6c2');gr.addColorStop(.45,'#ffc533');gr.addColorStop(1,'#e8780a');
+ ctx.fillStyle=gr;ctx.beginPath();ctx.arc(ball.x,ball.y,RAD,0,7);ctx.fill();
+ face();
+}
+function loop(ts){var dt=Math.min(.033,(ts-lastT)/1000||0);lastT=ts;t+=dt;if(happy>0)happy-=dt;if(blink>0)blink-=dt;else if(Math.random()<.004)blink=.12;
+ if(!ball.rest&&!drag){for(var i=0;i<4;i++)step(dt/4);tick+=dt;if(tick>.07){tick=0;trail.push({x:ball.x,y:ball.y,t:t,c:trail.length%3});if(trail.length>90)trail.shift()}}
+ draw();requestAnimationFrame(loop)}
+window.addEventListener('resize',resize);resize();var d0=dflt();readout(d0.vx,d0.vy);draw();
+requestAnimationFrame(function(ts){lastT=ts;loop(ts)});
+var c=12;function lv(){document.getElementById('live').textContent=c+(document.documentElement.lang==='en'?' quizzes today':' τεστ σήμερα')}window.pimLive=lv;lv();setInterval(function(){if(Math.random()<.4){c++;lv()}},5000);
+
+/* ---------- quiz with XP and streak ---------- */
+var Q=[
+ {q:'Ένα αυτοκίνητο ξεκινά από ηρεμία και επιταχύνεται με 2 m/s². Πόση απόσταση διανύει σε 5 s;',o:['10 m','25 m','50 m'],a:1,e:'x = ½·a·t² = ½·2·5² = 25 m.'},
+ {q:'Μια μπάλα πέφτει ελεύθερα για 2 s (g = 10 m/s²). Ποια είναι η ταχύτητά της;',o:['10 m/s','20 m/s','40 m/s'],a:1,e:'υ = g·t = 10·2 = 20 m/s.'},
+ {q:'Στο κενό, τα βαρύτερα σώματα πέφτουν πιο γρήγορα;',o:['Ναι, πάντα','Όχι, πέφτουν μαζί','Μόνο αν είναι μεγαλύτερα'],a:1,e:'Η επιτάχυνση είναι ίδια για όλα. Στον αέρα τα ξεχωρίζει η αντίσταση.'}
+];
+var qi=0,xp=0,sk=0,right=0,done=false,quiz=document.getElementById('quiz');
+function $(i){return document.getElementById(i)}
+function burst(el){var r=el.getBoundingClientRect(),b=quiz.getBoundingClientRect();for(var i=0;i<10;i++){var s=document.createElement('span');s.className='burst';s.style.left=(r.left-b.left+r.width/2)+'px';s.style.top=(r.top-b.top+r.height/2)+'px';s.style.background=['#ffc533','#27d6f2','#b07cff','#35d08f'][i%4];var a=i/10*6.28;s.style.setProperty('--dx',Math.cos(a)*46+'px');s.style.setProperty('--dy',Math.sin(a)*46+'px');quiz.appendChild(s);setTimeout(function(n){return function(){n.remove()}}(s),900)}}
+quiz.style.position='relative';
+function showQ(){done=false;var q=Q[qi];$('pg').style.width=(qi/Q.length*100)+'%';$('q').textContent=q.q;$('et').textContent='';$('exp').className='exp';$('nx').hidden=true;
+ var o=$('opts');o.innerHTML='';q.o.forEach(function(t,i){var b=document.createElement('button');b.className='opt';b.type='button';b.textContent=t;b.onclick=function(){if(done)return;done=true;var ok=i===q.a;
+  Array.prototype.forEach.call(o.children,function(x,k){if(k===q.a)x.classList.add('ok');else if(k===i)x.classList.add('no')});
+  if(ok){xp+=10;sk++;right++;$('xp').textContent=xp;$('sk').textContent=sk;burst(b);var f=$('fl');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');$('exp').className='exp good'}else{sk=0;$('sk').textContent=0}
+  $('et').innerHTML='<b>'+(ok?'Μπράβο! ':'Σχεδόν. ')+'</b>'+q.e;$('nx').textContent=qi===Q.length-1?'Δες το αποτέλεσμα':'Συνέχεια';$('nx').hidden=false;$('pg').style.width=((qi+1)/Q.length*100)+'%'};o.appendChild(b)})}
+$('nx').onclick=function(){if(qi<Q.length-1){qi++;showQ()}else{finish()}};
+function finish(){$('qbody').innerHTML='<div class="fin"><h3>'+right+' από '+Q.length+' σωστά</h3><p>+'+xp+' XP στο πρώτο σου τεστ. Συνέχισε με την τάξη σου.</p><a class="btn pri" href="https://physicsinmotion.github.io/a-lykeiou/">Ξεκίνα την Α΄ Λυκείου</a> <button class="btn sec" id="again" type="button" style="color:#14183a;border-color:#14183a33;background:#f3f5ff;margin-top:8px">Ξανά</button></div>';$('again').onclick=function(){location.hash='#dokimase';qi=0;xp=0;sk=0;right=0;$('xp').textContent=0;$('sk').textContent=0;$('qbody').innerHTML='<div class="q" id="q"></div><div class="opts" id="opts"></div><div class="exp" id="exp"><span class="fl" id="fl">+10 XP</span><span id="et"></span></div><button class="btn pri nx" id="nx" type="button" hidden>Συνέχεια</button>';$('nx').onclick=function(){if(qi<Q.length-1){qi++;showQ()}else{finish()}};showQ()}}
+showQ();
+
+/* ---------- teacher dashboard sample ---------- */
+var D={a:{k:['18 / 24','71%','Ελεύθερη πτώση'],r:[['Ευθύγραμμη κίνηση',84],['Ελεύθερη πτώση',52],['Νόμοι του Newton',73],['Τριβή',68]]},
+ b:{k:['15 / 21','66%','Ομαλή κυκλική κίνηση'],r:[['Οριζόντια βολή',74],['Ομαλή κυκλική κίνηση',49],['Κρούσεις',70],['Αέρια',71]]},
+ g:{k:['11 / 17','63%','Ταλαντώσεις'],r:[['Κρούσεις',72],['Ταλαντώσεις',48],['Θέματα Πανελληνίων',69]]}};
+function col(v){return v<55?'linear-gradient(90deg,#ff6b6b,#ff9a6b)':v<70?'linear-gradient(90deg,#ffc533,#ffa23a)':'linear-gradient(90deg,#27d6f2,#35d08f)'}
+function dash(k){var d=D[k];$('k1').textContent=d.k[0];$('k2').textContent=d.k[1];$('k3').textContent=d.k[2];
+ $('rows').innerHTML=d.r.map(function(r){return '<div class="rw"><span>'+r[0]+'</span><div class="tr"><i style="background:'+col(r[1])+'" data-w="'+r[1]+'"></i></div><span class="v">'+r[1]+'%</span></div>'}).join('');
+ requestAnimationFrame(function(){requestAnimationFrame(function(){Array.prototype.forEach.call(document.querySelectorAll('#rows i'),function(i){i.style.width=i.dataset.w+'%'})})});
+ Array.prototype.forEach.call(document.querySelectorAll('.dash .seg button'),function(b){b.setAttribute('aria-pressed',b.dataset.c===k)})}
+Array.prototype.forEach.call(document.querySelectorAll('.dash .seg button'),function(b){b.addEventListener('click',function(){dash(b.dataset.c)})});
+dash('a');
+var rail=document.getElementById('rail');function mv(d){rail.scrollBy({left:d*(rail.querySelector('.ph').offsetWidth+22),behavior:'smooth'})}
+document.getElementById('rp').onclick=function(){mv(-1)};document.getElementById('rn').onclick=function(){mv(1)};
+rail.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){mv(1);e.preventDefault()}if(e.key==='ArrowLeft'){mv(-1);e.preventDefault()}});
+})();
+</script>
+<script>
+(function(){
+var EN={"Εφαρμογές": "Apps", "Για καθηγητές": "For teachers", "Ερωτήσεις": "FAQ", "Φυσική Λυκείου · Α΄ Β΄ Γ΄": "High-school Physics · Grades 10-12", "Η Φυσική του Λυκείου,": "High-school Physics,", "σαν παιχνίδι.": "played like a game.", "Λύσε τεστ, κέρδισε XP, μάζεψε σερί και παίξε live με φίλους. Από το κινητό σου, χωρίς εγκατάσταση.": "Solve quizzes, earn XP, build streaks and race friends live. From your phone, nothing to install.", "ΔΙΑΛΕΞΕ ΤΗΝ ΤΑΞΗ ΣΟΥ": "PICK YOUR GRADE", "Α΄ Λυκείου": "Grade 10", "Β΄ Λυκείου": "Grade 11", "Γ΄ Λυκείου": "Grade 12", "(παράδειγμα)": "(example)", "Γη": "Earth", "Σελήνη": "Moon", "Άρης": "Mars", "Τράβηξε την μπάλα πίσω και άφησέ την": "Pull the ball back and let go", "Φτιάχτηκε από καθηγητή Φυσικής": "Built by a physics teacher", "Ακολουθεί την ύλη του Λυκείου": "Follows the Greek curriculum", "Δουλεύει στο κινητό, χωρίς εγκατάσταση": "Works on your phone, no install", "Κατάταξη με ψευδώνυμα": "Leaderboard with nicknames", "Δες πώς είναι μέσα": "See what it looks like", "Παιχνίδι, αλλά με πραγματική Φυσική": "A game, with real Physics", "Ερωτήσεις με σχήματα, υποδείξεις, XP και ένα γκαράζ που προσαρμόζεις.": "Questions with diagrams, hints, XP and a garage you can customise. The apps are in Greek.", "Α΄": "G10", "Β΄": "G11", "Γ΄": "G12", "Η αρχική: XP, Strike και Challenge": "Home: XP, streak and Challenge", "Ερωτήσεις με αριθμητική απάντηση": "Numeric-answer questions", "Υποδείξεις όταν κολλάς": "Hints when you are stuck", "Διαδραστικά σχήματα": "Interactive diagrams", "Αποτέλεσμα, XP και επόμενο κεφάλαιο": "Result, XP and next chapter", "Θέματα Πανελληνίων": "Panhellenic exam problems", "Το γκαράζ σου: όχημα, οδηγός, αξεσουάρ": "Your garage: vehicle, driver, accessories", "Δοκίμασέ το τώρα": "Try it now", "Τρεις ερωτήσεις. Βλέπεις αμέσως πώς είναι.": "Three questions. See how it feels.", "Μία οικογένεια, τρεις τάξεις": "One family, three grades", "Η πρόοδος και τα στατιστικά ακολουθούν τον μαθητή από την Α΄ ως τη Γ΄.": "Progress and stats follow the student from Grade 10 to Grade 12.", "Κινηματική και Δυναμική.": "Kinematics and Dynamics.", "Τεστ": "Quizzes", "Αποστολές": "Missions", "Συλλογή καρτών": "Card collection", "Ξεκίνα": "Start", "Οριζόντια βολή, ομαλή κυκλική κίνηση, κρούσεις.": "Horizontal projectiles, circular motion, collisions.", "Κρούσεις, ταλαντώσεις και θέματα τύπου Πανελληνίων.": "Collisions, oscillations and Panhellenic-style problems.", "Πανελλήνιες": "Panhellenic exams", "Προσομοιώσεις Φυσικής για Γυμνάσιο και Λύκειο.": "Physics simulations for middle and high school.", "Πειράματα": "Experiments", "Ελεύθερο παιχνίδι": "Free play", "Δοκίμασε": "Try it", "Μηνιαίο Challenge": "Monthly Challenge", "Οι ίδιες ερωτήσεις για όλους και βάθρο νικητών με ψευδώνυμα.": "Same questions for everyone and a winners podium with nicknames.", "Live αγώνες": "Live races", "Τύπου Kahoot, με αυτοκίνητα που ξεκλειδώνεις.": "Kahoot-style, with cars you unlock.", "Σερί και φίλοι": "Streaks and friends", "Κρατάς το σερί σου και βλέπεις την πρόοδο των φίλων σου.": "Keep your streak and see your friends' progress.", "Λάθη μου": "My mistakes", "Ξαναλύνεις αυτόματα τις ερωτήσεις που έκανες λάθος.": "Automatically re-practise the questions you got wrong.", "Σύντομα για καθηγητές": "Coming soon for teachers", "Μάθημα με στοιχεία, όχι με εικασίες": "Teach with data, not guesswork", "Ετοιμάζουμε πρόσβαση για καθηγητές: δικός σου κωδικός τάξης και πίνακας προόδου, για να βλέπεις ποιος διάβασε και σε ποιο κεφάλαιο δυσκολεύεται η τάξη σου. Γράψου στη λίστα αναμονής και θα σε ειδοποιήσω πρώτο.": "We are preparing teacher access: your own class code and a progress dashboard, so you can see who studied and which chapter your class struggles with. Join the waiting list and I will let you know first.", "Φτιάχνεις την τάξη σου": "Create your class", "Παίρνεις δικό σου κωδικό και τον δίνεις στους μαθητές.": "You get your own code and give it to your students.", "Οι μαθητές λύνουν τεστ": "Students solve quizzes", "Παίζουν και εξασκούνται από το κινητό, όποτε θέλουν.": "They play and practise from their phone, whenever they like.", "Βλέπεις πρόοδο και λάθη": "See progress and mistakes", "Ποιος δεν έλυσε και ποια κεφάλαια θέλουν επανάληψη.": "Who has not practised and which chapters need review.", "Η τάξη μου · έτσι θα φαίνεται": "My class · how it will look", "Ενεργοί αυτή την εβδομάδα": "Active this week", "Μέση επιτυχία": "Average success", "Για επανάληψη": "To review", "Ποσοστό σωστών απαντήσεων ανά κεφάλαιο. Δείγμα με φανταστικά δεδομένα. Η λειτουργία είναι υπό κατασκευή.": "Share of correct answers per chapter. Sample with made-up data. This feature is under construction.", "Μπες στη λίστα αναμονής": "Join the waiting list", "Μία φόρμα με όνομα και email. Δεν κοστίζει τίποτα.": "One form with your name and email. It costs nothing.", "Όσα ρωτάνε μαθητές, γονείς και καθηγητές": "What students, parents and teachers ask", "Χρειάζεται εγκατάσταση;": "Do I need to install it?", "Όχι. Ανοίγεις τη σελίδα στο κινητό σου. Αν θέλεις εικονίδιο στην αρχική οθόνη, πατάς Κοινοποίηση και μετά Προσθήκη στην αρχική οθόνη.": "No. Open the page on your phone. For a home-screen icon, tap Share and then Add to Home Screen.", "Τι ύλη καλύπτουν;": "What material is covered?", "Φυσική Α΄, Β΄ και Γ΄ Λυκείου, ανά κεφάλαιο, με επεξηγήσεις σε κάθε ερώτηση. Το περιεχόμενο είναι στα ελληνικά.": "Grade 10, 11 and 12 Physics, chapter by chapter, with an explanation for every question. The content is in Greek.", "Ποια στοιχεία φαίνονται στους άλλους μαθητές;": "What do other students see about me?", "Στην κατάταξη εμφανίζονται ψευδώνυμα. Περισσότερα στη σελίδα απορρήτου.": "The leaderboard shows nicknames only. More on the privacy page.", "Μπορώ να το χρησιμοποιήσω στην τάξη μου;": "Can I use it in my class?", "Οι μαθητές σου μπορούν να το χρησιμοποιήσουν ήδη. Ο κωδικός τάξης και ο πίνακας προόδου για καθηγητές ετοιμάζονται: γράψου στη λίστα αναμονής για να ειδοποιηθείς.": "Your students can already use it. The class code and progress dashboard for teachers are in the works: join the waiting list to be notified.", "Instagram: σύντομα εδώ το προφίλ του PiM": "Instagram: the PiM profile is coming soon", "Δες την εφαρμογή σε 30 δευτερόλεπτα.": "See the app in 30 seconds.", "Τρεις εφαρμογές, μία οικογένεια: η πρόοδος και τα στατιστικά ακολουθούν τον μαθητή από τη μία τάξη στην άλλη.": "Three apps, one family: progress and stats follow the student from one grade to the next.", "Κάθε σωστή απάντηση δίνει XP και χτίζει σερί. Δεν χρειάζεται εγγραφή.": "Every correct answer earns XP and builds a streak. No sign-up needed. The demo questions are in Greek."};
+var SKIP='#quiz,#read,#rows,#gtxt,#live,#k1,#k2,#k3';
+var nodes=[];
+(function walk(n){for(var c=n.firstChild;c;c=c.nextSibling){
+ if(c.nodeType===3){var t=c.nodeValue.trim();if(t&&EN[t])nodes.push([c,c.nodeValue,t])}
+ else if(c.nodeType===1&&!/^(SCRIPT|STYLE|CANVAS)$/.test(c.tagName)&&!c.matches(SKIP))walk(c)}})(document.body);
+var attrs=[];
+document.querySelectorAll('[alt],[aria-label]').forEach(function(e){['alt','aria-label'].forEach(function(a){var v=e.getAttribute(a);if(v&&EN[v])attrs.push([e,a,v])})});
+var TT={el:'Physics in Motion · Φυσική Λυκείου σαν παιχνίδι',en:'Physics in Motion · High-school Physics quizzes'};
+function setL(l){try{localStorage.setItem('pimL',l)}catch(e){}
+ document.documentElement.lang=l;
+ nodes.forEach(function(x){x[0].nodeValue=l==='en'?x[1].replace(x[2],EN[x[2]]):x[1]});
+ attrs.forEach(function(x){x[0].setAttribute(x[1],l==='en'?EN[x[2]]:x[2])});
+ document.querySelectorAll('.lgs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+ document.title=TT[l];if(window.pimLive)window.pimLive()}
+document.querySelectorAll('.lgs button').forEach(function(b){b.onclick=function(){setL(b.dataset.l)}});
+var L='';try{L=localStorage.getItem('pimL')||''}catch(e){}
+if(!L)L=/^el/i.test(navigator.language||'')?'el':'en';
+if(L==='en')setL('en');else document.querySelectorAll('.lgs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l==='el')});
+})();
 </script>
 </body>
 </html>
