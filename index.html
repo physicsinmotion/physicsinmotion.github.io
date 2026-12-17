@@ -190,6 +190,7 @@ footer b{color:var(--cyan)}
 .vid p{font-size:18px;color:#4a5170}.vid b{color:#14122a}
 .lgs{display:flex;gap:4px;margin-left:10px}.lgs button{font:800 13px Inter,system-ui,sans-serif;color:#fff;background:#ffffff18;border:1px solid #ffffff3a;border-radius:99px;padding:6px 12px;cursor:pointer}.lgs button[aria-pressed=true]{background:#fff;color:#14122a}
 .foot2 a{color:inherit}
+#qseg{margin-bottom:16px}#qseg button{color:#14183a;background:#f3f5ff;border-color:#14183a22}#qseg button[aria-pressed=true]{background:var(--gold);color:#2a1d00;border-color:transparent}
 @media(max-width:560px){.nav .links a.l{display:none}.lgs{margin-left:0}}
 @media(max-width:720px){.vid{grid-template-columns:1fr}.vid video{max-width:320px;margin:0 auto}}
 </style>
@@ -260,6 +261,7 @@ footer b{color:var(--cyan)}
    <p class="sub">Κάθε σωστή απάντηση δίνει XP και χτίζει σερί. Δεν χρειάζεται εγγραφή.</p>
   </div>
   <div class="quiz" id="quiz" aria-live="polite">
+   <div class="seg" role="group" aria-label="Τάξη" id="qseg"><button type="button" data-k="a" aria-pressed="true">Α΄ Λυκείου</button><button type="button" data-k="b" aria-pressed="false">Β΄ Λυκείου</button><button type="button" data-k="g" aria-pressed="false">Γ΄ Λυκείου</button></div>
    <div class="qtop">
     <div class="prog" aria-hidden="true"><i id="pg"></i></div>
     <div class="stat" title="Σερί"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff8a1f"><path d="M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg><span id="sk">0</span></div>
@@ -340,7 +342,6 @@ footer b{color:var(--cyan)}
 <footer>
  <div class="in">
   <div>Created &amp; developed by <b>Spiros Voikopoulos</b> · 2026</div>
-  <div>Instagram: σύντομα εδώ το προφίλ του PiM</div>
   <div class="foot2"><a href="privacy.html">Απόρρητο · Privacy</a></div>
  </div>
 </footer>
@@ -396,7 +397,7 @@ function draw(){
  ctx.fillStyle='#ffffff';for(var i=0;i<stars.length;i++){ctx.globalAlpha=.25+.25*Math.sin(t*1.5+i);ctx.fillRect(stars[i][0],stars[i][1],stars[i][2],stars[i][2])}ctx.globalAlpha=1;
  ctx.fillStyle=P[pl].ground;ctx.fillRect(0,gy,W,H-gy);ctx.fillStyle='#ffffff2a';ctx.fillRect(0,gy,W,3);
  ctx.fillStyle='#ffffff77';ctx.font='11px Inter,system-ui,sans-serif';ctx.textAlign='center';
- for(var m=5;m*S+x0<W-12;m+=5){ctx.fillRect(m*S+x0,gy,1,7);ctx.fillText(m+' m',m*S+x0,gy+22)}
+ for(var m=0;m*S+x0<W-12;m+=5){ctx.fillRect(m*S+x0,gy,1,7);ctx.fillText(m+' m',m*S+x0,gy+22)}
  var arc=null,al=.35;
  if(drag){var v=vecFrom(drag);arc=predict(v.vx,v.vy);al=.85;ctx.strokeStyle='#ffffff66';ctx.lineWidth=2;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(ball.x,ball.y);ctx.lineTo(drag.x,drag.y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#ffffff55';ctx.beginPath();ctx.arc(drag.x,drag.y,8,0,7);ctx.fill()}
  else if(!launched&&ball.rest){var d=dflt();arc=predict(d.vx,d.vy)}
@@ -415,11 +416,23 @@ requestAnimationFrame(function(ts){lastT=ts;loop(ts)});
 var c=12;function lv(){document.getElementById('live').textContent=c+(document.documentElement.lang==='en'?' quizzes today':' τεστ σήμερα')}window.pimLive=lv;lv();setInterval(function(){if(Math.random()<.4){c++;lv()}},5000);
 
 /* ---------- quiz with XP and streak ---------- */
-var Q=[
+var QS={
+a:[
  {q:'Ένα αυτοκίνητο ξεκινά από ηρεμία και επιταχύνεται με 2 m/s². Πόση απόσταση διανύει σε 5 s;',o:['10 m','25 m','50 m'],a:1,e:'x = ½·a·t² = ½·2·5² = 25 m.'},
  {q:'Μια μπάλα πέφτει ελεύθερα για 2 s (g = 10 m/s²). Ποια είναι η ταχύτητά της;',o:['10 m/s','20 m/s','40 m/s'],a:1,e:'υ = g·t = 10·2 = 20 m/s.'},
  {q:'Στο κενό, τα βαρύτερα σώματα πέφτουν πιο γρήγορα;',o:['Ναι, πάντα','Όχι, πέφτουν μαζί','Μόνο αν είναι μεγαλύτερα'],a:1,e:'Η επιτάχυνση είναι ίδια για όλα. Στον αέρα τα ξεχωρίζει η αντίσταση.'}
-];
+],
+b:[
+ {q:'Μια μπάλα εκτοξεύεται οριζόντια από ύψος 20 m με υ₀ = 10 m/s (g = 10 m/s²). Πόσο χρόνο κάνει να φτάσει στο έδαφος;',o:['1 s','2 s','4 s'],a:1,e:'Κατακόρυφα είναι ελεύθερη πτώση: 20 = ½·10·t², άρα t² = 4 και t = 2 s.'},
+ {q:'Στην ομαλή κυκλική κίνηση, προς τα πού δείχνει η επιτάχυνση;',o:['Προς το κέντρο του κύκλου','Εφαπτομενικά, προς την κίνηση','Προς τα έξω'],a:0,e:'Το μέτρο της ταχύτητας μένει σταθερό, αλλά η διεύθυνσή της αλλάζει συνεχώς. Η κεντρομόλος επιτάχυνση δείχνει προς το κέντρο.'},
+ {q:'Σώμα 2 kg με 3 m/s συγκρούεται πλαστικά με ακίνητο σώμα 1 kg. Με ποια ταχύτητα κινούνται μετά;',o:['1 m/s','2 m/s','3 m/s'],a:1,e:'Διατήρηση ορμής: 2·3 = (2+1)·V, άρα V = 2 m/s.'}
+],
+g:[
+ {q:'Σώμα μάζας m σε ελατήριο κάνει ΑΑΤ. Αν τετραπλασιάσουμε τη μάζα, τι γίνεται η περίοδος;',o:['Τετραπλασιάζεται','Διπλασιάζεται','Υποδιπλασιάζεται'],a:1,e:'Τ = 2π√(m/k). Με 4m το υπόριζο τετραπλασιάζεται, άρα η περίοδος διπλασιάζεται.'},
+ {q:'Ελαστική κρούση δύο ίσων μαζών, με το ένα αρχικά ακίνητο. Τι συμβαίνει;',o:['Το κινούμενο σταματά και το άλλο φεύγει με την ίδια ταχύτητα','Κινούνται μαζί με μισή ταχύτητα','Το κινούμενο γυρίζει πίσω με την ίδια ταχύτητα'],a:0,e:'Με διατήρηση ορμής και κινητικής ενέργειας, οι ίσες μάζες ανταλλάσσουν ταχύτητες.'},
+ {q:'Στη ΑΑΤ, πού είναι μέγιστη η ταχύτητα του σώματος;',o:['Στη θέση ισορροπίας','Στις ακραίες θέσεις','Στο μέσο της απομάκρυνσης'],a:0,e:'Στη θέση ισορροπίας όλη η ενέργεια είναι κινητική. Στις ακραίες θέσεις η ταχύτητα μηδενίζεται.'}
+]
+},Q=QS.a,gk='a',GU={a:'a-lykeiou',b:'b-lykeiou',g:'g-lykeiou'},GN={a:'Α΄',b:'Β΄',g:'Γ΄'};
 var qi=0,xp=0,sk=0,right=0,done=false,quiz=document.getElementById('quiz');
 function $(i){return document.getElementById(i)}
 function burst(el){var r=el.getBoundingClientRect(),b=quiz.getBoundingClientRect();for(var i=0;i<10;i++){var s=document.createElement('span');s.className='burst';s.style.left=(r.left-b.left+r.width/2)+'px';s.style.top=(r.top-b.top+r.height/2)+'px';s.style.background=['#ffc533','#27d6f2','#b07cff','#35d08f'][i%4];var a=i/10*6.28;s.style.setProperty('--dx',Math.cos(a)*46+'px');s.style.setProperty('--dy',Math.sin(a)*46+'px');quiz.appendChild(s);setTimeout(function(n){return function(){n.remove()}}(s),900)}}
@@ -430,8 +443,13 @@ function showQ(){done=false;var q=Q[qi];$('pg').style.width=(qi/Q.length*100)+'%
   if(ok){xp+=10;sk++;right++;$('xp').textContent=xp;$('sk').textContent=sk;burst(b);var f=$('fl');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');$('exp').className='exp good'}else{sk=0;$('sk').textContent=0}
   $('et').innerHTML='<b>'+(ok?'Μπράβο! ':'Σχεδόν. ')+'</b>'+q.e;$('nx').textContent=qi===Q.length-1?'Δες το αποτέλεσμα':'Συνέχεια';$('nx').hidden=false;$('pg').style.width=((qi+1)/Q.length*100)+'%'};o.appendChild(b)})}
 $('nx').onclick=function(){if(qi<Q.length-1){qi++;showQ()}else{finish()}};
-function finish(){$('qbody').innerHTML='<div class="fin"><h3>'+right+' από '+Q.length+' σωστά</h3><p>+'+xp+' XP στο πρώτο σου τεστ. Συνέχισε με την τάξη σου.</p><a class="btn pri" href="https://physicsinmotion.github.io/a-lykeiou/">Ξεκίνα την Α΄ Λυκείου</a> <button class="btn sec" id="again" type="button" style="color:#14183a;border-color:#14183a33;background:#f3f5ff;margin-top:8px">Ξανά</button></div>';$('again').onclick=function(){location.hash='#dokimase';qi=0;xp=0;sk=0;right=0;$('xp').textContent=0;$('sk').textContent=0;$('qbody').innerHTML='<div class="q" id="q"></div><div class="opts" id="opts"></div><div class="exp" id="exp"><span class="fl" id="fl">+10 XP</span><span id="et"></span></div><button class="btn pri nx" id="nx" type="button" hidden>Συνέχεια</button>';$('nx').onclick=function(){if(qi<Q.length-1){qi++;showQ()}else{finish()}};showQ()}}
+function finish(){$('qbody').innerHTML='<div class="fin"><h3>'+right+' από '+Q.length+' σωστά</h3><p>+'+xp+' XP στο πρώτο σου τεστ. Συνέχισε με την τάξη σου.</p><a class="btn pri" href="https://physicsinmotion.github.io/'+GU[gk]+'/">Ξεκίνα την '+GN[gk]+' Λυκείου</a> <button class="btn sec" id="again" type="button" style="color:#14183a;border-color:#14183a33;background:#f3f5ff;margin-top:8px">Ξανά</button></div>';$('again').onclick=function(){location.hash='#dokimase';qi=0;xp=0;sk=0;right=0;$('xp').textContent=0;$('sk').textContent=0;$('qbody').innerHTML='<div class="q" id="q"></div><div class="opts" id="opts"></div><div class="exp" id="exp"><span class="fl" id="fl">+10 XP</span><span id="et"></span></div><button class="btn pri nx" id="nx" type="button" hidden>Συνέχεια</button>';$('nx').onclick=function(){if(qi<Q.length-1){qi++;showQ()}else{finish()}};showQ()}}
 showQ();
+function setG(k){gk=k;Q=QS[k];qi=0;xp=0;sk=0;right=0;$('xp').textContent=0;$('sk').textContent=0;
+ $('qbody').innerHTML='<div class="q" id="q"></div><div class="opts" id="opts"></div><div class="exp" id="exp"><span class="fl" id="fl">+10 XP</span><span id="et"></span></div><button class="btn pri nx" id="nx" type="button" hidden>Συνέχεια</button>';
+ $('nx').onclick=function(){if(qi<Q.length-1){qi++;showQ()}else{finish()}};
+ Array.prototype.forEach.call(document.querySelectorAll('#qseg button'),function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});showQ()}
+Array.prototype.forEach.call(document.querySelectorAll('#qseg button'),function(b){b.onclick=function(){setG(b.dataset.k)}});
 
 /* ---------- teacher dashboard sample ---------- */
 var D={a:{k:['18 / 24','71%','Ελεύθερη πτώση'],r:[['Ευθύγραμμη κίνηση',84],['Ελεύθερη πτώση',52],['Νόμοι του Newton',73],['Τριβή',68]]},
