@@ -63,6 +63,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--pink)
 .live{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:14px;color:var(--m)}
 .live i{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pl 2s infinite}
 .live small{opacity:.7}
+.live[hidden]{display:none}
 @keyframes pl{0%{box-shadow:0 0 0 0 #35d08f88}70%{box-shadow:0 0 0 8px #35d08f00}100%{box-shadow:0 0 0 0 #35d08f00}}
 .lab{border-radius:28px;border:1px solid #ffffff2a;background:linear-gradient(180deg,#ffffff12,#ffffff06);padding:14px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -215,7 +216,7 @@ footer b{color:var(--cyan)}
      <a class="chip" href="https://physicsinmotion.github.io/g-lykeiou/"><img src="icon-g.png" alt="" width="36" height="36">Γ΄ Λυκείου</a>
     </div>
    </div>
-   <div class="live"><i></i><span id="live">12 τεστ σήμερα</span><small>(παράδειγμα)</small></div>
+   <div class="live" id="livebox" hidden><i></i><span id="live"></span></div>
   </div>
   <div class="lab">
    <div class="bar">
@@ -413,7 +414,10 @@ function loop(ts){var dt=Math.min(.033,(ts-lastT)/1000||0);lastT=ts;t+=dt;if(hap
  draw();requestAnimationFrame(loop)}
 window.addEventListener('resize',resize);resize();var d0=dflt();readout(d0.vx,d0.vy);draw();
 requestAnimationFrame(function(ts){lastT=ts;loop(ts)});
-var c=12;function lv(){document.getElementById('live').textContent=c+(document.documentElement.lang==='en'?' quizzes today':' τεστ σήμερα')}window.pimLive=lv;lv();setInterval(function(){if(Math.random()<.4){c++;lv()}},5000);
+var cnt=0;function lv(){var el=$live();if(!el)return;el.textContent=document.documentElement.lang==='en'?cnt+'+ students already playing':cnt+'+ μαθητές παίζουν ήδη'}
+function $live(){return document.getElementById('live')}
+window.pimLive=lv;
+try{fetch('https://uyfyuxztspxazfmxkpkm.supabase.co/rest/v1/rpc/public_student_count',{method:'POST',headers:{apikey:'sb_publishable_HFsdFyHZcJUPLPFJ2wAzJw_A3dnjHRz','Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null}).then(function(n){if(typeof n==='number'&&n>=10){cnt=n;document.getElementById('livebox').hidden=false;lv()}}).catch(function(){})}catch(e){}
 
 /* ---------- quiz with XP and streak ---------- */
 var QS={
