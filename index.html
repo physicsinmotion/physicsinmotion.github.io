@@ -418,6 +418,8 @@ var cnt=0;function lv(){var el=$live();if(!el)return;el.textContent=document.doc
 function $live(){return document.getElementById('live')}
 window.pimLive=lv;
 try{fetch('https://uyfyuxztspxazfmxkpkm.supabase.co/rest/v1/rpc/public_student_count',{method:'POST',headers:{apikey:'sb_publishable_HFsdFyHZcJUPLPFJ2wAzJw_A3dnjHRz','Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null}).then(function(n){if(typeof n==='number'&&n>=10){cnt=n;document.getElementById('livebox').hidden=false;lv()}}).catch(function(){})}catch(e){}
+/* visit source (only when the link has ?ref=...): label + page + time, no IP, no cookies */
+try{var rf=new URLSearchParams(location.search).get('ref');if(rf&&!sessionStorage.getItem('pim_ref_sent')){sessionStorage.setItem('pim_ref_sent','1');fetch('https://uyfyuxztspxazfmxkpkm.supabase.co/rest/v1/rpc/log_visit',{method:'POST',headers:{apikey:'sb_publishable_HFsdFyHZcJUPLPFJ2wAzJw_A3dnjHRz','Content-Type':'application/json'},body:JSON.stringify({p_ref:rf,p_path:location.pathname}),keepalive:true}).catch(function(){})}}catch(e){}
 
 /* ---------- quiz with XP and streak ---------- */
 var QS={
